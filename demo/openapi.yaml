@@ -1,0 +1,43 @@
+openapi: 3.0.3
+info:
+  title: STD24210
+  description: This is a specification of STD24210
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+paths:
+  /booking:
+    get:
+      summary: Get the reservation
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Add the reservation
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Booking'
+      responses:
+        '200':
+          description: OK
+components:
+  schemas:
+    Customer:
+      type: object
+      properties:
+        name: { type: string }
+        phone: { type: string }
+        email: { type: string }
+    Room:
+      type: object
+      properties:
+        number: { type: integer }
+        description: { type: string }
+    Booking:
+      type: object
+      properties:
+        customer: { $ref: '#/components/schemas/Customer' }
+        room: { $ref: '#/components/schemas/Room' }
+        bookingDate: { type: string, format: date }
